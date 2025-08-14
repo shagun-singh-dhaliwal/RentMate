@@ -1,0 +1,78 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  #filters{
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .filter{
+    text-align: center;
+    margin-right: 2rem;
+    margin-top: 2rem;
+    opacity: 0.7;
+  }
+  .filter:hover{
+    opacity: 1;
+    cursor: pointer;
+  }
+</style>
+
+<div id="filters">
+  <div class="filter">
+    <p>🔥 Trending</p>
+  </div>
+  <div class="filter">
+    <p>🛏 Rooms</p>
+  </div>
+
+  <div class="filter">
+    <p>🏙️ Iconic cities</p>
+  </div>
+  <div class="filter">
+    <p>🏔️ Mountains</p>
+  </div>
+
+  <div class="filter">
+    <p>🏰 Castles</p>
+  </div>
+  <div class="filter">
+    <p>🏊 Amazing Pools</p>
+  </div>
+<div class="filter">
+    <p>⛺ Campling</p>
+  </div>
+  <div class="filter">
+    <p>🌾 Farms</p>
+  </div>
+  <div class="filter">
+    <p>❄️ Arctics</p>
+  </div>
+
+</div>
+
+<div style="text-align: center; margin-bottom: 2rem;">
+  <h2> <u>Find Your Perfect Stay</u> </h2>
+</div>
+    
+    <!-- <form method="GET" action="/listings/new">
+        <button><b>Create New Listing </b></button>
+    </form> -->
+    
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+        <% for(let listing of allListings) { %> 
+          <a href="/listings/<%=listing._id%>" class="listing-link">
+            <div class="card col listing-card">
+                <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image"  style="height: 20rem" /> 
+                <div class="card-img-overlay"></div>       
+                <div class="card-body">
+                  <p class="card-text">
+                   <b> <%= listing.title %> </b> <br>
+                  <b> &#8377; <%= Number(listing.price).toLocaleString("en-IN") %>/night </b> <br>
+                  </p>
+                </div>
+              </div>
+            </a>
+            <% } %>
+    </div>
+
+
